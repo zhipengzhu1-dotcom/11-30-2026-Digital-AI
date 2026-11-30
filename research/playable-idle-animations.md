@@ -28,6 +28,7 @@ The footage, the frames and the detailed notes are kept in `reference_videos/` i
 - **Gemini 4 Neon (medium), run through the `agy` CLI, did the watching and listening.** It described the idle video without any earlier notes, timing short events from frames it extracted, then went through the thirteen Bilibili videos, then compared its account with the earlier claims. It worked from 480p copies of the Bilibili videos.
 - **The lead (Claude Fable 5.2) checked it.** Before reading Neon's report the lead measured the rest loop and the blinks with its own scripts. Afterwards it re-timed every transition Neon reported on crops it extracted itself, and looked at 1080p copies of the Bilibili videos for the claims that matter here.
 - **A local speech recogniser was the second witness for words.** It returned nothing usable from the quiet idle video, but on another capture of the same two idles it returned the same Japanese sounds Neon reported.
+- **Neon then judged ten claims of this written record against the footage**, in a fresh session through the `gemini-acl` skill, each from frames it extracted itself: how the fish leaves, the bare-handed touch, the puff's first and last frames, the smile at the mirror, the frame count of a blink, the idles in the open world, the second capture, the looped close-up, the seated pose and the lozenge text. Nine passed. The tenth, the smile at the mirror, failed on two details and is corrected below: the lead had called the mouth open and the eye open again a few frames too early. Two earlier attempts at a fuller check of 22 claims ran out of time on Gemini's side and returned nothing.
 - Statements below are marked where only one of these stands behind them.
 
 ## The standing rest
@@ -90,7 +91,7 @@ About 18 seconds: 17.9 s by Neon's segmentation, 17.8 s by the lead's script.
 | 43.0 to 46.3 | She dabs one cheek, then the other. |
 | 46.5 to 46.6 | The puff fades away. |
 | 47.0 to 48.5 | She stretches her left arm up and out to the side, the mirror above head height at arm's length, and looks up at it with her right hand at her chin. |
-| 48.7 to 49.2 | She draws the mirror back in and smiles with her eye closed and her mouth open. |
+| 48.65 to 49.2 | She draws the mirror back in and smiles with her eye closed. Her eye is open again by about 49.3. |
 | 50.6 to 51.5 | She lowers the mirror to her hip, her eye closing softly for about 0.4 s, and the mirror dissolves into golden sparkles. |
 | 51.8 | Her arms are at her sides (Neon only). |
 | 53.0 to 53.1 | She is back in the rest loop. |
@@ -118,7 +119,7 @@ Her weapon orb and the large free-standing microphone do not appear in either id
 - **Length.** Stepping through one frame by frame, the eye shuts within one or two frames, stays shut for seven, and reopens over seven: 15 frames, a quarter of a second. Neon counted 13 for each blink. The difference is which frame is called fully open. The cutscene figure was 14 to 20 frames.
 - **Spacing.** Only one gap lies wholly inside a rest stretch: 4.13 seconds. A close-up Bilibili video gives one more, about 4.17 seconds. That video repeats every 6.0 seconds and is most likely a short clip looped by the uploader, so its other gap is not a real interval. Two gaps are too few to say whether she blinks on a timer.
 - **Both eyes blink.** The right eye is under the Fringe from the front, but in the close-up its lash line can be seen closing with the left (Neon only).
-- **Closed on purpose, inside the idles.** A closed-eye smile of about 0.9 s with her hands under her chin; a soft closure of about a third of a second as the mirror appears; an open-mouthed closed-eye smile of about half a second at the mirror; a soft closure of about 0.4 s as she lowers it.
+- **Closed on purpose, inside the idles.** A closed-eye smile of about 0.9 s with her hands under her chin; a soft closure of about a third of a second as the mirror appears; a closed-eye smile of about half a second at the mirror (the lead reads her lips as parting slightly in the middle of it and Neon reads them as closed; at this size it cannot be settled); a soft closure of about 0.4 s as she lowers it.
 
 ## Where and when the idles play
 
@@ -152,7 +153,7 @@ This section is interpretation, not finding.
 - **A breathing loop now has reference numbers:** 2 seconds, head 0.2 to 0.3 % of her height, hands about 1 %, feet still. It is small; at the size she will be on a desktop it may be a pixel or two.
 - **Sway.** The game keeps the Tail tips, skirt hem and side locks moving slightly even when she only breathes. That is a third look beside the two the cutscenes offered (still, or drifting as if under water).
 - **Blinking** can keep the cutscene numbers: a quarter of a second, about every 4 seconds.
-- **Gestures that need no prop and no change of form:** tidying her Fringe with a bare hand; a hand at the chin while thinking; a raised index finger; a hand cupped beside the mouth; hands clasped under the chin with a closed-eye smile; a soft eye closure of a third to half a second; an open-mouthed closed-eye smile.
+- **Gestures that need no prop and no change of form:** tidying her Fringe with a bare hand; a hand at the chin while thinking; a raised index finger; a hand cupped beside the mouth; hands clasped under the chin with a closed-eye smile; a soft eye closure of a third to half a second; a closed-eye smile of half a second.
 - **If a prop comes into scope, the mirror carries the most.** It is in her hand for 15.7 of the second idle's 17.9 seconds, and that idle stays two-legged. The puff is brief. The fish and the bubble come with the change of form and its separate outfit; the Model on disk is her two-legged form only.
 - **Props are conjured, not fetched.** A prop that forms in her hand with a sparkle needs no place to live on the desktop between uses.
 - **Rhythm.** The game plays an 18 to 21 second idle after 5 to 7.5 seconds of rest. That is frequent for something that sits on a desktop all day; the spacing is ours to choose.
@@ -163,7 +164,7 @@ This section is interpretation, not finding.
 - The rest stretches total 16 seconds. The blink spacing rests on two gaps.
 - What triggers an idle, and how long the game waits before the first, is not shown.
 - Sound in the idle video rests on one model. The words have a second witness only on another capture of the same idles.
-- Prop sizes, shoulder movement, hair settle times and the accounts of most Bilibili videos rest on Neon alone. Neon made two errors that the lead's frames caught (how the fish leaves; a standing shot read as seated), so its unchecked statements should be treated as probably right, not as checked.
+- Prop sizes, shoulder movement, hair settle times and the accounts of most Bilibili videos rest on Neon alone. Neon made two errors that the lead's frames caught (how the fish leaves; a standing shot read as seated), and the lead made one that Neon's check caught (the smile at the mirror), so statements only one of them stands behind should be treated as probably right, not as checked.
 - Neon and the lead disagree on chest movement at rest. Both figures are under a pixel.
 - Nothing was checked in the game itself.
 
