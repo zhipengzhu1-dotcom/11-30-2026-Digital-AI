@@ -1,0 +1,171 @@
+// PROTOTYPE, throwaway. Fine-line toon material (template: Main.cs prepends shader_type,
+// render_mode and #defines; ALPHA_LAYER = blended layer, else opaque).
+// Light model: colour = albedo * (shadow_tint + sum_lights(ramp * light) * (lit_tint - shadow_tint)),
+// with the "shadow" half put in EMISSION and the ramped half in DIFFUSE_LIGHT (Godot multiplies it by ALBEDO).
+// CHAIR (conjure prototype): adds the water-formed dissolve of variant C: pixels above a noisy height
+// threshold are discarded (so the shadow pass follows), a bright cyan band sits on the threshold, and the
+// freshly formed part just below it is tinted towards water.
+
+uniform sampler2D albedo_tex : source_color, filter_linear_mipmap, repeat_enable;
+uniform vec4 albedo_color : source_color = vec4(1.0);
+uniform sampler2D sphere_tex : source_color, filter_linear_mipmap;
+uniform float sphere_strength = 0.0;      // PMX "add" sphere map, x style.toon.sphere
+uniform sampler2D normal_tex : filter_linear_mipmap, repeat_enable;
+uniform float normal_strength = 0.0;      // variant C only: Genshin RG body normal map
+uniform vec3 shadow_tint = vec3(0.78, 0.71, 0.83);
+uniform vec3 gain = vec3(1.0);
+uniform vec3 lit_tint = vec3(0.99, 0.96, 1.0);
+uniform float ramp_pos = 0.5;
+uniform float ramp_width = 0.02;
+uniform float cast_shadows = 0.0;         // 1: quantise shadow-map attenuation through the ramp
+uniform float unlit = 0.0;                // 1: iris / eye layers, flat lit colour
+uniform float glow_mult = 1.0;            // eye_glow
+uniform float rim_strength = 0.3;
+uniform float rim_blend = 0.3;            // Blender Layer Weight "blend" (style.toon.rim.width)
+uniform float rim_lo = 0.78;
+uniform float rim_hi = 0.95;
+uniform vec3 rim_color = vec3(0.8, 0.95, 1.0);
+uniform float exposure = 1.2142;          // 2^0.28
+uniform float gamma_v = 1.1;
+uniform float sat = 1.12;
+uniform float teal_on = 1.0;
+uniform float view_offset = 0.0;          // metres toward the camera (eye layer stack)
+uniform float alpha_mult = 1.0;
+uniform float glint_gain = 1.0;           // glint overlays: texture alpha boost (drawn additively)
+#ifdef CHAIR
+varying vec3 chair_local;
+uniform float dissolve_on = 0.0;
+uniform float dissolve_y = 1.0;           // chair-local height threshold (m); above it is not formed yet
+uniform float dissolve_noise = 0.07;      // threshold wobble (m)
+uniform float edge_w = 0.022;             // bright band width (m)
+uniform vec3 edge_col = vec3(0.30, 0.90, 1.0);
+uniform float edge_gain = 1.25;
+uniform float water = 0.0;                // 0..1 how strongly the fresh part reads as water
+uniform float water_band = 0.22;          // m below the threshold that are still "water"
+uniform vec3 water_col = vec3(0.42, 0.82, 0.95);
+
+float hash3(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+float vnoise(vec3 p) {
+	vec3 i = floor(p), f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float a = mix(mix(hash3(i), hash3(i + vec3(1, 0, 0)), f.x), mix(hash3(i + vec3(0, 1, 0)), hash3(i + vec3(1, 1, 0)), f.x), f.y);
+	float b = mix(mix(hash3(i + vec3(0, 0, 1)), hash3(i + vec3(1, 0, 1)), f.x), mix(hash3(i + vec3(0, 1, 1)), hash3(i + vec3(1, 1, 1)), f.x), f.y);
+	return mix(a, b, f.z);
+}
+#endif
+
+vec3 rgb2hsv(vec3 c) {
+	vec4 K = vec4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);
+	vec4 p = mix(vec4(c.bg, K.wz), vec4(c.gb, K.xy), step(c.b, c.g));
+	vec4 q = mix(vec4(p.xyw, c.r), vec4(c.r, p.yzx), step(p.x, c.r));
+	float d = q.x - min(q.w, q.y);
+	float e = 1.0e-10;
+	return vec3(abs(q.z + (q.w - q.y) / (6.0 * d + e)), d / (q.x + e), q.x);
+}
+vec3 hsv2rgb(vec3 c) {
+	vec4 K = vec4(1.0, 2.0 / 3.0, 1.0 / 3.0, 3.0);
+	vec3 p = abs(fract(c.xxx + K.xyz) * 6.0 - K.www);
+	return c.z * mix(K.xxx, clamp(p - K.xxx, 0.0, 1.0), c.y);
+}
+
+void vertex() {
+#ifdef CHAIR
+	chair_local = VERTEX;
+#endif
+	if (view_offset != 0.0) {
+		VERTEX += (inverse(MODELVIEW_MATRIX) * vec4(0.0, 0.0, view_offset, 0.0)).xyz;
+	}
+}
+
+void fragment() {
+	vec4 t = texture(albedo_tex, UV) * albedo_color;
+	vec3 base = t.rgb;
+	// style.toon.teal_shift: nudge teal hues (h 0.42-0.62, s>0.25, v<0.75)
+	if (teal_on > 0.5) {
+		vec3 h = rgb2hsv(base);
+		float m = step(0.42, h.x) * step(h.x, 0.62) * step(0.25, h.y) * step(h.z, 0.75);
+		vec3 h2 = vec3(fract(h.x + 0.03), h.y * 1.0, min(h.z * 1.08, 1.0));
+		base = mix(base, hsv2rgb(h2), m);
+	}
+	if (sphere_strength > 0.0) {
+		vec2 suv = NORMAL.xy * vec2(0.5, -0.5) + 0.5;
+		base += texture(sphere_tex, suv).rgb * sphere_strength;
+	}
+	base *= gain;
+	// gamma + saturation (style.gamma, style.huesat) applied per material: equivalent for flat toon regions
+	base = pow(max(base, vec3(0.0)), vec3(gamma_v));
+	float l = dot(base, vec3(0.2126, 0.7152, 0.0722));
+	base = max(mix(vec3(l), base, sat), vec3(0.0));
+	base *= exposure * glow_mult;
+#ifdef CHAIR
+	float edge = 0.0;
+	if (dissolve_on > 0.5) {
+		float n = vnoise(chair_local * 26.0) * 0.6 + vnoise(chair_local * 71.0) * 0.4;
+		float below = dissolve_y - (chair_local.y + (n - 0.5) * dissolve_noise);
+		if (below < 0.0) discard;
+		edge = 1.0 - smoothstep(0.0, edge_w, below);
+		base = mix(base, water_col, water * 0.8 * (1.0 - smoothstep(0.0, water_band, below)));
+	}
+#endif
+	vec3 v_shadow = pow(shadow_tint, vec3(gamma_v));
+	vec3 v_lit = pow(lit_tint, vec3(gamma_v));
+
+	if (normal_strength > 0.0) {
+		// tangent frame from screen derivatives (the glb carries no tangents)
+		vec3 dp1 = dFdx(VERTEX), dp2 = dFdy(VERTEX);
+		vec2 du1 = dFdx(UV), du2 = dFdy(UV);
+		vec3 dp2perp = cross(dp2, NORMAL), dp1perp = cross(NORMAL, dp1);
+		vec3 T = dp2perp * du1.x + dp1perp * du2.x;
+		vec3 B = dp2perp * du1.y + dp1perp * du2.y;
+		float invmax = inversesqrt(max(dot(T, T), dot(B, B)) + 1e-20);
+		vec2 nxy = texture(normal_tex, UV).rg * 2.0 - 1.0;
+		nxy *= normal_strength;
+		float nz = sqrt(max(1.0 - dot(nxy, nxy), 0.0));
+		// texture v runs down, UV.y runs down: green up = -B
+		NORMAL = normalize(T * invmax * nxy.x - B * invmax * nxy.y + NORMAL * nz);
+	}
+
+	// rim: Blender Layer Weight facing with blend 0.3 -> pow(1-|N.V|, 0.6), ramp lo..hi
+	float facing = 1.0 - abs(dot(NORMAL, VIEW));
+	float rb = clamp(rim_blend, 0.0, 0.99999);
+	rb = rb < 0.5 ? 2.0 * rb : 0.5 / (1.0 - rb);
+	float rim = smoothstep(rim_lo, rim_hi, pow(facing, rb)) * rim_strength;
+
+	if (unlit > 0.5) {
+		ALBEDO = vec3(0.0);
+		EMISSION = base * v_lit;
+	} else {
+		ALBEDO = base * (1.0 - rim);
+		EMISSION = base * (1.0 - rim) * v_shadow + rim_color * rim;
+	}
+#ifdef CHAIR
+	ALBEDO *= 1.0 - edge;
+	EMISSION = mix(EMISSION, edge_col * edge_gain, edge);
+#endif
+#ifdef ALPHA_LAYER
+	ALPHA = t.a * alpha_mult;
+#endif
+#ifdef FADE_PREMUL
+	// the fading Chair (blend_premul_alpha): Godot blends in linear, the window server composites sRGB,
+	// so a plain alpha fade goes pale/milky. Scale the (linear) colour by a^2.2 and keep alpha a: the stored
+	// premultiplied value is then ~ srgb(colour) * a, a true fade over any desktop.
+	float fade_k = pow(ALPHA, 2.2);
+	ALBEDO *= fade_k;
+	EMISSION *= fade_k;
+#endif
+#ifdef ADD_LAYER
+	ALPHA = clamp(t.a * glint_gain, 0.0, 1.0) * alpha_mult;
+#endif
+}
+
+void light() {
+	if (unlit < 0.5) {
+		float hl = dot(NORMAL, LIGHT) * 0.5 + 0.5;
+		float hw = max(ramp_width * 0.5, 0.0005);
+		float r = smoothstep(ramp_pos - hw, ramp_pos + hw, hl);
+		if (cast_shadows > 0.5) {
+			r *= smoothstep(0.5 - hw, 0.5 + hw, ATTENUATION);
+		}
+		DIFFUSE_LIGHT += r * (LIGHT_COLOR / PI) * (pow(lit_tint, vec3(gamma_v)) - pow(shadow_tint, vec3(gamma_v)));
+	}
+}

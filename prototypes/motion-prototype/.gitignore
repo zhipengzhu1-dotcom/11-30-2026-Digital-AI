@@ -1,0 +1,15 @@
+# PROTOTYPE, throwaway. Keep the third-party model and anything derived from it out of git.
+.godot/
+model/
+*.glb
+*.glb.import
+*.png.import
+*.bmp.import
+*.pmx
+*.npz
+*.bvh
+*.fbx
+bin/
+obj/
+shots/
+retarget/__pycache__/
