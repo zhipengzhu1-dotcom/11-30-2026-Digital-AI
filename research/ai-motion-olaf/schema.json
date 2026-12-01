@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "required": ["observations", "olaf_motion_pipeline", "options", "recommendation", "ubiquitous_language", "pushback", "open_questions"],
+  "properties": {
+    "observations": {"type": "array", "items": {"type": "object", "required": ["claim", "evidence", "confidence"], "properties": {
+      "claim": {"type": "string"}, "evidence": {"type": "string", "description": "relative path plus mm:ss or transcript timestamp"}, "confidence": {"type": "string", "enum": ["high", "medium", "low"]}}}},
+    "olaf_motion_pipeline": {"type": "array", "description": "ordered steps of how Olaf's motion is actually produced, each with who/what authors it (artist, procedural animation, RL policy, diffusion model, operator)", "items": {"type": "object", "required": ["step", "authored_by", "evidence"], "properties": {
+      "step": {"type": "string"}, "authored_by": {"type": "string"}, "evidence": {"type": "string"}}}},
+    "options": {"type": "array", "items": {"type": "object", "required": ["id", "name", "what_the_ai_does", "offline_or_runtime", "pipeline", "relation_to_olaf", "fits_standing_decisions", "conflicts_with_standing_decisions", "risks", "rough_effort", "concrete_tools"], "properties": {
+      "id": {"type": "string"}, "name": {"type": "string"}, "what_the_ai_does": {"type": "string"},
+      "offline_or_runtime": {"type": "string", "enum": ["offline", "runtime", "both"]},
+      "pipeline": {"type": "array", "items": {"type": "string"}},
+      "relation_to_olaf": {"type": "string"},
+      "fits_standing_decisions": {"type": "array", "items": {"type": "string"}},
+      "conflicts_with_standing_decisions": {"type": "array", "items": {"type": "string"}},
+      "risks": {"type": "array", "items": {"type": "string"}},
+      "rough_effort": {"type": "string"},
+      "concrete_tools": {"type": "array", "items": {"type": "string"}, "description": "named models/libraries; mark any you are not sure exist or are not sure of the licence"}}}},
+    "recommendation": {"type": "object", "required": ["option_id", "rationale", "what_stays_human"], "properties": {
+      "option_id": {"type": "string"}, "rationale": {"type": "string"}, "what_stays_human": {"type": "string"}}},
+    "ubiquitous_language": {"type": "array", "items": {"type": "object", "required": ["term", "definition", "maps_to_glossary_term_or_new"], "properties": {
+      "term": {"type": "string"}, "definition": {"type": "string"}, "maps_to_glossary_term_or_new": {"type": "string"}}}},
+    "pushback": {"type": "array", "items": {"type": "string"}, "description": "where the request 'completely AI driven' is ambiguous, or where Olaf is a misleading analogy"},
+    "open_questions": {"type": "array", "items": {"type": "string"}}
+  }
+}

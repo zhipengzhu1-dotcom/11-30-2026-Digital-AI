@@ -1,0 +1,334 @@
+{
+  "observations": [
+    {
+      "claim": "In the GTC 2026 keynote video, a pre-rendered/simulated sequence labeled 'Disney's Kamino Simulator' shows Olaf's mechanical internals assembling\u2014bipedal legs, spherical shoulder linkages for his stick arms, and eye/eyebrow/jaw mechanisms\u2014before skinning over into snowy Olaf, interacting with a fruit cart ('Newton Rigid and Cloth Solver') and walking through snow ('Newton Snow Solver').",
+      "confidence": "high",
+      "evidence": "media/gtc26_keynote_last13min.mp4 05:37\u201306:34"
+    },
+    {
+      "claim": "On stage at the GTC 2026 keynote, the physical Olaf robot rises from a stage lift, turns, waves and cheers ('Woohoo!'), walks across the stage toward Jensen Huang with waddling steps, stops to converse with expressive jaw/eye/eyebrow/head/torso/stick-arm motions, raises both arms on 'Hooray!', and later returns to wave on cue ('Wave!') and walk off with Jensen.",
+      "confidence": "high",
+      "evidence": "media/gtc26_keynote_last13min.mp4 06:42\u201308:50, 12:46\u201312:55"
+    },
+    {
+      "claim": "Jensen Huang frames Olaf on stage as running on an onboard NVIDIA Jetson in his tummy, having 'learned how to walk inside Omniverse,' and using the Newton physics solver on NVIDIA Warp (co-developed with Disney and Google DeepMind) to adapt to the physical world.",
+      "confidence": "high",
+      "evidence": "media/gtc26_keynote_last13min.mp4 07:08\u201307:49"
+    },
+    {
+      "claim": "In the Disney GTC session Q&A, the speaker explicitly confirms Olaf is completely remote-controlled by a live human operator who triggers pre-recorded Josh Gad voice lines, and that Olaf has no LLM or reasoning model\u2014and will stay that way because a human operator gets far more personality out of the character.",
+      "confidence": "high",
+      "evidence": "media/disney_gtc26_session_s81492_transcript.md 00:37:15\u201300:38:13"
+    },
+    {
+      "claim": "Disney's robotic-character pipeline centers on an 'artistic interface': human animators author stylized reference motions and procedural animation tools (extended specifically for Olaf's heel-toe roll-off walking) map game-style dual-joystick operator commands to kinematic target poses.",
+      "confidence": "high",
+      "evidence": "media/disney_gtc26_session_s81492_transcript.md 00:04:06\u201300:04:16, 00:05:47\u201300:06:35, 00:24:05\u201300:24:57"
+    },
+    {
+      "claim": "Reinforcement learning does not invent Olaf's choreography; it bridges CAD mechatronics and kinematic animation by training a neural control policy in GPU simulation (Kamino, part of the Newton framework, supporting closed-loop linkages and contact) under randomized commands, terrain, and pushes so the top-heavy robot stays balanced while tracking artist targets.",
+      "confidence": "high",
+      "evidence": "media/disney_gtc26_session_s81492_transcript.md 00:04:16\u201300:04:25, 00:06:35\u201300:09:54, 00:20:43\u201300:24:31"
+    },
+    {
+      "claim": "For Olaf specifically, Disney added two physical-hardware RL innovations: impact-reduction rewards to quiet his footsteps (and reduce actuator wear), and thermal-dynamics simulation plus rewards so the three small neck actuators supporting his large head never overheat (producing subtle, imperceptible posture leans to shed heat).",
+      "confidence": "high",
+      "evidence": "media/disney_gtc26_session_s81492_transcript.md 00:25:00\u201300:28:35"
+    },
+    {
+      "claim": "Autonomous navigation (RL navigation policy with onboard voxel mapping) and operator-imitation diffusion models (trained on head-mocap plus operator commands for a 'shy' personality) were demonstrated on BDX droids, not Olaf; similarly, multimodal LLMs driving motion diffusion models (trained on video/motion datasets) into RL tracking policies are presented as future research, not Olaf's current stack.",
+      "confidence": "high",
+      "evidence": "media/disney_gtc26_session_s81492_transcript.md 00:10:00\u201300:15:28, 00:30:33\u201300:33:00, 00:35:42\u201300:36:38"
+    },
+    {
+      "claim": "[Background knowledge] In computer graphics and virtual character animation (e.g., DeepMimic, AMP, PHC), RL tracking policies have also been used for virtual characters to handle physical perturbations, uneven terrain, or ragdoll-to-recovery transitions, sharing the same kinematic-reference-plus-tracker pattern even without real hardware.",
+      "confidence": "medium",
+      "evidence": "background knowledge; not stated in media/"
+    }
+  ],
+  "olaf_motion_pipeline": [
+    {
+      "authored_by": "Mechatronics / robotics engineers (CAD + actuator/sensor characterization)",
+      "evidence": "media/disney_gtc26_session_s81492_transcript.md 00:03:54\u201300:04:03, 00:18:59\u201300:20:15",
+      "step": "1. Design modular hardware and Olaf-specific closed-loop linkages (opposite-knee legs, spherical shoulder linkages, head linkages, onboard Jetson) and extract a simulation model."
+    },
+    {
+      "authored_by": "Human animators + procedural animation tools",
+      "evidence": "media/disney_gtc26_session_s81492_transcript.md 00:04:06\u201300:04:16, 00:05:47\u201300:06:35, 00:24:05\u201300:24:57",
+      "step": "2. Author stylized reference motions and procedural animation (including heel-toe roll-off) that map joystick-like commands into kinematic target poses."
+    },
+    {
+      "authored_by": "Simulation engineers (Disney Research, NVIDIA, Google DeepMind)",
+      "evidence": "media/gtc26_keynote_last13min.mp4 05:27\u201306:32, 07:34\u201307:48; media/disney_gtc26_session_s81492_transcript.md 00:20:43\u201300:23:52, 00:26:52\u201300:27:17",
+      "step": "3. Simulate Olaf's closed-loop mechanisms, contact forces, and neck actuator thermal dynamics on GPU in Kamino (within the Newton physics framework)."
+    },
+    {
+      "authored_by": "RL tracking policy (trained offline with engineer-designed rewards)",
+      "evidence": "media/disney_gtc26_session_s81492_transcript.md 00:06:35\u201300:09:54, 00:23:56\u201300:28:35",
+      "step": "4. Train a neural control policy via RL over randomized commands, terrain, and pushes to track the kinematic animation targets while balancing, reducing footstep impact noise, and preventing actuator overheating."
+    },
+    {
+      "authored_by": "Live human operator (remote control + triggered pre-recorded Josh Gad voice lines), stabilized onboard by the frozen RL control policy on Jetson",
+      "evidence": "media/gtc26_keynote_last13min.mp4 06:42\u201308:50, 12:46\u201312:55; media/disney_gtc26_session_s81492_transcript.md 00:17:16\u201300:18:58, 00:37:15\u201300:38:13",
+      "step": "5. Perform live on stage/in parks: a human operator teleoperates Olaf and triggers pre-recorded audio while the onboard RL policy outputs physically stable actuator commands. No LLM or diffusion model runs on Olaf."
+    }
+  ],
+  "open_questions": [
+    "When you say 'completely AI driven', is offline AI motion generation baked to static clips what you want (keeping the Godot 4 .NET app simple and battery-friendly), or is running a live ML model inside the MacBook app itself a personal learning goal?",
+    "What do the local gameplay captures actually cover in terms of camera angle, framing, and occlusion\u2014specifically, are her feet and legs visible past her skirt/Tails, and does one of the two captured in-game clips show her tidying her Fringe?",
+    "Since the local gameplay captures do not list Sit down or Get up transitions, would you rather generate those two clips via offline text-to-motion, record them if the game has them, or hand-key/tweak them in Blender from the Seated Rest and Standing Rest poses?",
+    "Must all offline Python inference run locally on your Apple Silicon MacBook (MPS/CPU), or are you open to a brief cloud GPU run (e.g., Colab/Modal) if a video-to-motion or text-to-motion model requires CUDA?",
+    "Are you comfortable keeping the 2 s breathing loop and Face life (blinks and closed-eye smile across the 65 morphs) as simple procedural/keyed layers in Godot/Blender rather than pushing them through an AI model?"
+  ],
+  "options": [
+    {
+      "concrete_tools": [
+        "GVHMR (open-source Python/PyTorch monocular video-to-motion; verify 2026 maintenance and exact licence\u2014likely academic/non-commercial, acceptable for personal non-distributed use)",
+        "WHAM (open-source Python/PyTorch world-grounded video-to-motion; code is open-source, relies on SMPL/SMPL-X weights under non-commercial research licence)",
+        "4D-Humans / HMR 2.0 or CameraHMR (open-source SMPL pose estimators; SMPL weights are non-commercial)",
+        "Plask, DeepMotion, or Move.ai (hosted commercial video-to-motion services; proprietary licences/subscriptions\u2014verify 2026 pricing and free tiers)",
+        "Blender 5.2 + MMD Tools + custom Python/Rokoko retargeting script (verify Blender 5.2 compatibility for third-party retargeting add-ons)"
+      ],
+      "conflicts_with_standing_decisions": [
+        "None at runtime. Only mild tension with 'completely AI driven' because Blender retargeting/contact cleanup stays human, and Sit down / Get up (plus possibly the Fringe Gesture) are not in the listed local gameplay captures."
+      ],
+      "fits_standing_decisions": [
+        "Godot 4 .NET + C# runtime stays trivial (standard AnimationPlayer/AnimationTree).",
+        "Uses Blender 5.2 + MMD Tools + Python offline as allowed.",
+        "Zero runtime ML overhead on the Apple Silicon MacBook; stays strictly Ambient.",
+        "Honors 'simpler one wins' and leaves Sway to engine spring bones and Face life to the 65 morphs."
+      ],
+      "id": "opt_a_offline_v2m",
+      "name": "Offline AI Video-to-Motion from Local Game Footage (Baked Clips)",
+      "offline_or_runtime": "offline",
+      "pipeline": [
+        "1. Trim local gameplay captures (Standing Rest, Seated Rest, Walk, and the two captured Gesture/Rest clips) to clean, minimally occluded segments.",
+        "2. Run an offline monocular 3D human motion estimator in Python to extract SMPL/SMPL-X joint rotations and root motion as BVH/FBX.",
+        "3. Import into Blender 5.2 and retarget the humanoid skeleton onto the 603-bone Japanese-named MMD Model (baking around leg IK and excluding hair/skirt/Tails so spring bones own Sway).",
+        "4. Clean up in Blender: lock feet to the Floor (remove foot slide), pin hips/thighs to the exact 0.45 m Chair top, make Walk and Rest loop cleanly, and bridge any missing transitions (Sit down, Get up).",
+        "5. Export GLB animation clips to Godot 4 .NET; layer 2 s breathing, 65-morph Face life, Conjure/Dismiss, and weighted-random Behaviour scheduling in C#."
+      ],
+      "relation_to_olaf": "Relates to Disney's future-research remark about extracting motion from video for scalable motion datasets (transcript 00:31:15\u201300:31:23), not to Olaf's actual RL-control pipeline. Skips RL physics entirely because the Companion has no physical body.",
+      "risks": [
+        "Anime proportions and clothing occlusion (skirt/Tails hiding legs, Fringe hiding face) degrade monocular pose estimators trained on real humans.",
+        "Retargeting ~24\u201355 SMPL joints onto a 603-bone Japanese MMD rig with leg IK requires careful bone mapping and IK handling to avoid knee popping or foot twist.",
+        "Weak global depth/contact accuracy causes foot slide on the Floor and floating/clipping on the 0.45 m backless Chair without Blender cleanup.",
+        "Missing Behaviours: local footage lacks Sit down, Get up, and may lack a clean Fringe-tidying Gesture (hand-to-Fringe contact is noisy from monocular video).",
+        "Extracted clips do not loop seamlessly out of the box.",
+        "SMPL/SMPL-X model weights carry non-commercial research licences (fine here since the app is personal and never distributed)."
+      ],
+      "rough_effort": "Low\u2013medium (1\u20132 weekends: ~1 day for inference + one-time MMD bone-map setup, ~1\u20132 days for contact/loop polish and Godot export).",
+      "what_the_ai_does": "Extracts 3D skeletal motion from the owner's existing local gameplay footage of the Companion so her authentic Rest, Walk, and Gesture style comes from AI pose recovery rather than manual keyframing."
+    },
+    {
+      "concrete_tools": [
+        "GVHMR or WHAM (video-to-motion for local gameplay footage; verify 2026 repo status; SMPL weights are non-commercial research licence)",
+        "MoMask, MDM (Motion Diffusion Model), or MotionDiffuse (open-source Python/PyTorch text-to-motion; MIT/Apache code, HumanML3D/AMASS/SMPL data under non-commercial research licences\u2014verify 2026 repos)",
+        "HY-Motion / Tencent Hunyuan Motion or MotionGPT (open-source text-to-motion models\u2014unsure of exact 2026 release version and licence terms; verify before use)",
+        "Cascadeur (optional AI-assisted pose/contact/inbetweening polish; proprietary licence with free personal tier\u2014verify 2026 macOS Apple Silicon support and licence)",
+        "Blender 5.2 + MMD Tools + Python retargeting script"
+      ],
+      "conflicts_with_standing_decisions": [
+        "None at runtime. Slightly more offline pipeline tooling than pure video-to-motion (two offline models), and still requires human cleanup in Blender for exact Chair/Floor/Fringe contacts."
+      ],
+      "fits_standing_decisions": [
+        "Keeps Godot 4 .NET + C# runtime completely simple (baked GLB clips + C# Behaviour scheduler).",
+        "Fits offline Blender 5.2 + Python prep and Apple Silicon MacBook runtime budget (zero runtime ML cost).",
+        "Covers the full decided Behaviour set (including Sit down and Get up) with AI-generated motion while keeping Sway on engine spring bones and Face life on the 65 morphs.",
+        "Honors 'simpler one wins' at runtime and Ambient v1 constraints."
+      ],
+      "id": "opt_b_offline_hybrid",
+      "name": "Offline AI Hybrid: Video-to-Motion (Core Style) + Text-to-Motion (Missing Transitions) Baked to Clips",
+      "offline_or_runtime": "offline",
+      "pipeline": [
+        "1. Extract Rest, Walk, and any matching Gesture clips from local gameplay footage using an offline video-to-motion model (preserves her in-game persona).",
+        "2. Generate the missing Behaviours (Sit down onto a low backless Chair, Get up, and Fringe-tidying Gesture if absent from footage) with an offline text-to-motion diffusion model.",
+        "3. Convert all outputs to a common humanoid BVH/FBX format and retarget them in Blender 5.2 via a single reusable SMPL-to-MMD bone map (baking around leg IK, excluding Sway bones).",
+        "4. Polish in Blender (or optionally Cascadeur): lock Floor foot contact, pin Seated Rest / Sit down / Get up precisely to the 0.45 m Chair top, fix hand-to-Fringe contact without Collar/face clipping, and enforce seamless Walk/Rest loops.",
+        "5. Export GLB clips to Godot 4 .NET; drive scheduling, 2 s breathing loop, 65-morph Face life, Conjure/Dismiss, and spring-bone Sway in C#."
+      ],
+      "relation_to_olaf": "Combines the two offline kinematic ideas from Disney's future-research slide\u2014extracting motion from video and generating motion from high-level text/command prompts via diffusion (transcript 00:31:01\u201300:32:06)\u2014while omitting Olaf's RL hardware-tracking layer that an on-screen character does not need.",
+      "risks": [
+        "Text-to-motion models trained on generic human mocap (AMASS/HumanML3D) can look stiff or un-anime next to video-extracted clips, requiring style-matching tweaks in Blender.",
+        "Text-to-motion lacks fine finger articulation and exact geometric awareness, so hand-to-Fringe contact and exact 0.45 m Chair contact require manual adjustment.",
+        "Foot slide and non-looping clip boundaries still require a Blender cleanup pass.",
+        "Same 603-bone Japanese MMD rig + leg-IK retargeting complexity as Option A (mitigated by doing the bone map once).",
+        "Non-commercial licences on SMPL/AMASS/HumanML3D datasets (acceptable for a personal, never-distributed app, but blocks future distribution)."
+      ],
+      "rough_effort": "Low\u2013medium (1.5\u20132.5 weekends: one shared Blender retargeting setup, ~1 day running both offline generators, ~1\u20132 days cleaning contacts/loops and integrating in Godot).",
+      "what_the_ai_does": "Uses offline video-to-motion on her gameplay footage for her signature Rest/Walk/Gesture style, and offline text-to-motion diffusion to synthesize missing transitions (Sit down, Get up, or Gesture) before baking everything to static clips."
+    },
+    {
+      "concrete_tools": [
+        "CAMDM, DART, or CLoSD (academic real-time autoregressive motion diffusion models\u2014unsure of 2026 ONNX/CoreML readiness and exact licences; most rely on non-commercial SMPL/AMASS data)",
+        "Microsoft.ML.OnnxRuntime (MIT licence, C# bindings for Godot 4 .NET with CoreML execution provider on macOS\u2014verify op coverage for diffusion transformers on macOS 15)",
+        "Godot 4 .NET SkeletonModifier3D / SkeletonIK3D (MIT licence) for runtime Floor/Chair contact clamping"
+      ],
+      "conflicts_with_standing_decisions": [
+        "Directly conflicts with 'Keep everything very simple: when two options both work, the simpler one wins.'",
+        "Poor fit for an always-on Ambient desktop Overlay on one Apple Silicon MacBook: continuous diffusion inference burns GPU/ANE/battery all day even though she spends 3\u20138 minutes at a time in Seated Rest.",
+        "Adds heavy C# ML-interop, live retargeting, and runtime IK complexity for a tiny, fixed 6-Behaviour set."
+      ],
+      "fits_standing_decisions": [
+        "Can stay within Godot 4 .NET + C# (via ONNX Runtime) and Ambient v1 (driven by the C# Behaviour scheduler with no user chat/LLM)."
+      ],
+      "id": "opt_c_runtime_gen",
+      "name": "Live Generative Motion Model Running Inside the App",
+      "offline_or_runtime": "runtime",
+      "pipeline": [
+        "1. Export a real-time autoregressive motion diffusion model to ONNX/CoreML compatible with Apple Silicon macOS 15.",
+        "2. Embed ONNX Runtime in Godot 4 .NET (C#) or run a local CoreML/Python IPC sidecar fed by the C# Behaviour scheduler.",
+        "3. Stream generated humanoid poses at 30\u201360 Hz into a custom C# runtime retargeter targeting the 603-bone Japanese MMD rig and leg IK.",
+        "4. Layer runtime IK/constraints in Godot to prevent Floor foot slide and enforce 0.45 m Chair contact, plus separate layers for 2 s breathing, 65-morph Face life, and spring-bone Sway."
+      ],
+      "relation_to_olaf": "Mirrors the live motion-diffusion stage of Disney's future research roadmap (transcript 00:31:01\u201300:32:06) without Olaf's RL physics tracker\u2014and notably is NOT what Olaf actually runs today.",
+      "risks": [
+        "High continuous battery/thermal/GPU overhead on a MacBook for a 250 pt character who is mostly still in Rest.",
+        "Unpredictable runtime artifacts: clipping through the 0.45 m backless Chair, foot skating on the Floor, or shoving her hand through her Fringe/Collar with no offline review gate.",
+        "Runtime retargeting onto a 603-bone Japanese MMD rig with leg IK is fragile and hard to debug compared to offline Blender baking.",
+        "Model export friction (PyTorch diffusion ops -> ONNX/CoreML on Apple Silicon) and non-commercial research weights."
+      ],
+      "rough_effort": "High (4\u20138+ weeks for model conversion, C# ONNX/CoreML plumbing, live MMD retargeting, and runtime contact stabilization).",
+      "what_the_ai_does": "Runs a real-time motion diffusion or autoregressive motion model continuously inside the desktop app to synthesize joint rotations live from the C# Behaviour scheduler's current state."
+    },
+    {
+      "concrete_tools": [
+        "NVIDIA Isaac Lab / Isaac Sim and Newton / Kamino (Apache 2.0 / NVIDIA licences\u2014verify Kamino beta licence; requires Linux + NVIDIA CUDA GPU, cannot run natively on Apple Silicon)",
+        "MuJoCo / MuJoCo MJX (Apache 2.0; MuJoCo runs on macOS CPU, MJX requires GPU/JAX for fast RL training)",
+        "ProtoMotions, PHC, DeepMimic, or AMP (open-source RL character-tracking frameworks\u2014verify 2026 maintenance and licences; often depend on non-commercial AMASS/SMPL data)",
+        "Microsoft.ML.OnnxRuntime (MIT licence) for C# policy inference in Godot 4 .NET"
+      ],
+      "conflicts_with_standing_decisions": [
+        "Severely violates 'Keep everything very simple: when two options both work, the simpler one wins.'",
+        "Hardware mismatch: Apple Silicon MacBook cannot run NVIDIA Isaac Lab or Newton/Kamino (CUDA-only), requiring an external NVIDIA GPU for training.",
+        "Does not actually solve the 'motion source' decision: RL tracking still requires reference animations (from animators, video-to-motion, or text-to-motion) to track."
+      ],
+      "fits_standing_decisions": [
+        "Policy inference could run in C# via ONNX Runtime and stays Ambient (no LLM)."
+      ],
+      "id": "opt_d_physics_rl",
+      "name": "Physics-Simulated Companion Driven by an RL Tracking Policy (Olaf Style)",
+      "offline_or_runtime": "both",
+      "pipeline": [
+        "1. Still acquire kinematic reference clips for every Behaviour first (e.g., via Option A/B or hand-keying).",
+        "2. Build an articulated rigid-body proxy (URDF/MJCF) matching the MMD Model's proportions, masses, joint limits, Floor collider, and 0.45 m Chair collider.",
+        "3. Train an RL tracking policy (PPO) offline on an NVIDIA GPU (Isaac Lab / Newton / MuJoCo MJX) to track the reference clips under gravity and contact.",
+        "4. Export the policy to ONNX and run it live in Godot 4 .NET driving a matching runtime physics solver (either bridging MuJoCo or re-tuning for Godot's physics engine).",
+        "5. Retarget simulated body transforms back onto the 603-bone MMD rig while keeping Sway on spring bones and Face life on the 65 morphs."
+      ],
+      "relation_to_olaf": "The closest literal match to Olaf's actual pipeline (reference animation -> GPU physics sim -> RL tracking policy -> runtime control), minus physical motors and thermal limits.",
+      "risks": [
+        "Solves a problem an on-screen character does not have: she walks on a flat 1D Floor with no external pushes, uneven terrain, or real-world gravity\u2014adding physics creates the risk of falling over or sliding off the backless 0.45 m Chair.",
+        "Severe sim-to-sim transfer gap between training simulators (Isaac/Newton/MuJoCo) and Godot 4's runtime physics solver.",
+        "Enormous authoring overhead to build a physically stable proxy of a 603-bone anime MMD Model and tune RL rewards.",
+        "Poor fit for delicate anime details like tidying her Fringe, 2 s breathing, or 65-morph Face life."
+      ],
+      "rough_effort": "Very high (2\u20133+ months plus external NVIDIA GPU compute for training).",
+      "what_the_ai_does": "Trains an RL control policy in a physics simulator to drive a physically simulated Companion body so it balances and tracks reference animations via joint torques/PD targets at runtime."
+    }
+  ],
+  "pushback": [
+    "Olaf is a misleading analogy for 'completely AI driven': in the Disney GTC session Q&A (00:37:15\u201300:38:13), Disney explicitly states Olaf is completely remote-controlled by a live human operator triggering pre-recorded Josh Gad voice lines, with no LLM and no generative motion model.",
+    "AI does not author Olaf's motion: human animators and procedural animation tools author Olaf's stylized target motions (including his heel-toe walk). The RL policy only closes the physical sim-to-real gap\u2014keeping a top-heavy robot with closed-loop linkages from falling over, stomping loudly, or overheating its neck actuators.",
+    "Olaf's RL layer does not transfer cleanly to a 250 pt on-screen Companion: a rendered character walking on a flat 1D Floor with no pushes or uneven terrain cannot fall over. Introducing a physics simulator + RL tracker invents failure modes (like slipping off the backless 0.45 m Chair) while still leaving the actual Motion source unsolved.",
+    "'Completely AI driven' is ambiguous between offline AI motion authoring (generating clips once and baking them) and live runtime AI synthesis (running a neural network every frame). For an Ambient Companion who spends 3\u20138 minutes at a time in Seated Rest and has 6 fixed Behaviours, live runtime synthesis burns MacBook battery and adds severe Chair/Floor/Fringe contact risks for negligible visual gain.",
+    "Even offline AI will not be 100% hands-free: monocular video-to-motion and text-to-motion do not natively target a 603-bone Japanese MMD rig with leg IK, a 0.45 m Chair top, or anime Fringe contact. Expect a human retargeting and polish pass in Blender 5.2, plus simple procedural/keyed handling for the 2 s breathing loop and 65-morph Face life."
+  ],
+  "recommendation": {
+    "option_id": "opt_b_offline_hybrid",
+    "rationale": "It delivers a genuinely AI-generated Motion source\u2014using video-to-motion on your existing gameplay captures to keep her authentic Rest, Walk, and Gesture style, plus offline text-to-motion to fill in missing transitions (Sit down, Get up)\u2014while keeping the Godot 4 .NET + C# app dead simple, zero-ML at runtime, and battery-friendly on one Apple Silicon MacBook. It honors every standing decision ('simpler one wins', Ambient v1, Blender 5.2 + Python offline prep, spring-bone Sway, 65-morph Face life) and avoids the massive, unnecessary complexity of live diffusion or Olaf-style RL physics.",
+    "what_stays_human": "(1) Curating/trimming the gameplay footage and prompting any missing transitions; (2) building the one-time SMPL-to-MMD bone map in Blender 5.2 (handling Japanese bone names, leg IK, and excluding Sway bones); (3) polishing contacts and loops in Blender\u2014eliminating Floor foot slide, pinning Seated Rest/Sit down/Get up to the exact 0.45 m Chair top, fixing hand-to-Fringe contact without Collar/face clipping, and making Walk/Rest loop seamlessly; and (4) keeping the 2 s breathing loop, 65-morph Face life, Conjure/Dismiss timing, and weighted-random Behaviour scheduling as simple keyed/procedural C# code."
+  },
+  "ubiquitous_language": [
+    {
+      "definition": "The animated character that lives on the desktop; in v1 she is Ambient and acts on her own.",
+      "maps_to_glossary_term_or_new": "Companion",
+      "term": "Companion"
+    },
+    {
+      "definition": "One thing the Companion can be doing (Seated Rest, Get up, Walk, Standing Rest, Sit down, or a Gesture).",
+      "maps_to_glossary_term_or_new": "Behaviour",
+      "term": "Behaviour"
+    },
+    {
+      "definition": "A Behaviour in which the Companion holds a seated or standing pose, alive only through breathing, Sway, and Face life.",
+      "maps_to_glossary_term_or_new": "Rest",
+      "term": "Rest"
+    },
+    {
+      "definition": "A short one-off flourish played from Rest and returning to Rest, such as tidying her Fringe.",
+      "maps_to_glossary_term_or_new": "Gesture",
+      "term": "Gesture"
+    },
+    {
+      "definition": "The follow-through motion of the Companion's hair, skirt, Tails, and hanging ornaments when she moves (handled separately by engine spring bones).",
+      "maps_to_glossary_term_or_new": "Sway",
+      "term": "Sway"
+    },
+    {
+      "definition": "The small movements on the 65 morphs that make the Companion's face look alive: blinks, glances, and closed-eye smiles.",
+      "maps_to_glossary_term_or_new": "Face life",
+      "term": "Face life"
+    },
+    {
+      "definition": "The horizontal line along the Dock's top edge that the Companion and her Chair stand on; she moves only left and right along it.",
+      "maps_to_glossary_term_or_new": "Floor",
+      "term": "Floor"
+    },
+    {
+      "definition": "The conjured low, round, backless shell seat (top at 0.45 m) that the Companion sits on during Seated Rest.",
+      "maps_to_glossary_term_or_new": "Chair",
+      "term": "Chair"
+    },
+    {
+      "definition": "The third-party 603-bone Japanese MMD character asset (geometry, bones, leg IK, 65 face morphs, textures) that the Companion is built from.",
+      "maps_to_glossary_term_or_new": "Model",
+      "term": "Model"
+    },
+    {
+      "definition": "The moment at the start of Sit down when the Chair forms under the Companion out of water magic.",
+      "maps_to_glossary_term_or_new": "Conjure",
+      "term": "Conjure"
+    },
+    {
+      "definition": "The moment at the end of Get up when the Chair breaks into water and is gone.",
+      "maps_to_glossary_term_or_new": "Dismiss",
+      "term": "Dismiss"
+    },
+    {
+      "definition": "The transparent click-through surface at the bottom of the screen in which the Companion, Chair, and shadows are drawn.",
+      "maps_to_glossary_term_or_new": "Overlay",
+      "term": "Overlay"
+    },
+    {
+      "definition": "The front hair falling over the Companion's face and covering most of her right eye.",
+      "maps_to_glossary_term_or_new": "Fringe",
+      "term": "Fringe"
+    },
+    {
+      "definition": "The long dark panels of the Companion's skirt hanging behind her almost to the Floor.",
+      "maps_to_glossary_term_or_new": "Tails",
+      "term": "Tails"
+    },
+    {
+      "definition": "The frilled neckpiece of the Companion's outfit with the chest pendant.",
+      "maps_to_glossary_term_or_new": "Collar",
+      "term": "Collar"
+    },
+    {
+      "definition": "The upstream authoring method (e.g., offline video-to-motion, text-to-motion, or hand-keying) that produces skeletal trajectories before retargeting onto the Model.",
+      "maps_to_glossary_term_or_new": "new (used in project_brief.md; propose adding to glossary.md)",
+      "term": "Motion source"
+    },
+    {
+      "definition": "Mapping motion trajectories from a generic humanoid skeleton (such as SMPL/SMPL-X output by an AI model) onto the Model's 603-bone Japanese MMD rig and leg-IK setup.",
+      "maps_to_glossary_term_or_new": "new",
+      "term": "Retargeting"
+    },
+    {
+      "definition": "An RL-trained controller (as used on Disney's Olaf) that translates kinematic target poses into physically stable actuator/torque commands; distinct from a Motion source.",
+      "maps_to_glossary_term_or_new": "new",
+      "term": "Tracking policy"
+    }
+  ]
+}
